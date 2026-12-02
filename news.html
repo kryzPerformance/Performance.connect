@@ -382,6 +382,7 @@
   .cover-copy{
     position:absolute;
     left:0; right:0; top:52%;
+    overflow-wrap:normal;
     padding:0 6cqw;
     display:flex;
     flex-direction:column;
@@ -390,23 +391,23 @@
   }
   .cover--nophoto .cover-copy{ top:auto; bottom:12cqw; }
   .cover-kicker{
-    font-size:2.9cqw;
+    font-size:calc(2.9cqw * var(--fit, 1));
     font-weight:700;
     letter-spacing:0.24em;
     text-transform:uppercase;
     color:var(--cyan-bright);
   }
   .cover-head{
-    margin-top:3.4cqw;
+    margin-top:calc(3.4cqw * var(--fit, 1));
     font-family:'PC Turbo', 'Rajdhani', sans-serif;
-    font-size:7.6cqw;
+    font-size:calc(7.6cqw * var(--fit, 1));
     line-height:1.1;
     text-transform:uppercase;
   }
   .cover-head .accent{ color:var(--cyan-bright); }
   .cover-deck{
-    margin-top:3.4cqw;
-    font-size:3.7cqw;
+    margin-top:calc(3.4cqw * var(--fit, 1));
+    font-size:calc(3.7cqw * var(--fit, 1));
     line-height:1.4;
     color:#c7d0d2;
   }
@@ -429,7 +430,7 @@
     align-items:flex-start;
     text-align:left;
   }
-  .cover--small .cover-head{ margin-top:0; font-size:13.5cqw; line-height:1.05; }
+  .cover--small .cover-head{ margin-top:0; font-size:calc(13.5cqw * var(--fit, 1)); line-height:1.05; }
 
   .shelf{
     height:6px;
@@ -733,6 +734,7 @@ All news
         '</div>' +
       '</div>' +
       (rest.length ? '<span class="section-label">On the rack</span><div class="rack">' + rest.map(rackItemHTML).join('') + '</div>' : '');
+    fitAll();
   }
 
   function renderBody(body){
@@ -758,6 +760,41 @@ All news
     }).join('');
   }
 
+  // Shrinks a cover's text until it fits inside the cover: no line wider
+  // than the cover, nothing past the bottom, nothing under NEWS.
+  function fitCovers(root){
+    var covers = (root || document).querySelectorAll('.cover');
+    Array.prototype.forEach.call(covers, function(cover){
+      var copy = cover.querySelector('.cover-copy');
+      var mast = cover.querySelector('.cover-mast');
+      if(!copy || !cover.offsetWidth) return;
+      var fit = 1;
+      cover.style.setProperty('--fit', fit);
+      function overflows(){
+        var c = cover.getBoundingClientRect();
+        var t = copy.getBoundingClientRect();
+        var m = mast.getBoundingClientRect();
+        var pad = c.width * 0.04;
+        var tooWide = copy.scrollWidth > copy.clientWidth + 1;
+        var tooLow = t.bottom > c.bottom - pad;
+        var underMast = t.top < m.bottom + pad && t.right > m.left && t.left < m.right;
+        return tooWide || tooLow || underMast;
+      }
+      while(fit > 0.5 && overflows()){
+        fit = Math.round((fit - 0.04) * 100) / 100;
+        cover.style.setProperty('--fit', fit);
+      }
+    });
+  }
+  function fitAll(){ fitCovers(document); }
+  window.addEventListener('resize', function(){
+    clearTimeout(fitAll.t); fitAll.t = setTimeout(fitAll, 120);
+  });
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(fitAll); }
+  document.addEventListener('load', function(e){
+    if(e.target && e.target.tagName === 'IMG') fitAll();
+  }, true);
+
   function showList(){
     listView.classList.remove('hidden');
     postView.classList.remove('active');
@@ -765,6 +802,7 @@ All news
     siteNav.style.display = 'flex';
     window.scrollTo(0,0);
     history.replaceState(null, '', window.location.pathname);
+    fitAll();
   }
 
   function showPost(post){
@@ -786,6 +824,7 @@ All news
     siteNav.style.display = 'none';
     window.scrollTo(0,0);
     history.replaceState(null, '', '#' + post.id);
+    fitAll();
   }
 
   function findPost(id){
