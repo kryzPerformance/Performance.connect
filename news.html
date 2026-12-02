@@ -16,7 +16,21 @@
     body        - array of paragraphs. Wrap text in ** ** for bold.
                   Start a paragraph with "## " to make it a subheading.
                   Start every line with "- " (lines joined with \n) for a bullet list.
+                  A paragraph that is just ![caption](/assets/news/photo.webp)
+                  shows that photo with the caption under it.
     sourceNote  - small italic credit line at the end of the post
+    category    - optional: JDM, Euro, USDM or Domestic (powers the
+                  filter buttons; if left out, the first matching tag is used)
+    cover       - optional: the magazine cover on the news rack, matching
+                  the Instagram cover. Fields:
+                    image     - photo path, e.g. /assets/news/name.webp
+                    imageAlt  - describes the photo
+                    credit    - small "Photo: ..." line
+                    kicker    - small cyan line above the headline
+                    title     - headline (white)
+                    accent    - last part of the headline (cyan)
+                    deck      - one sentence under the headline
+                  Only title and accent are needed; no image = dark cover.
 -->
 <html lang="en">
 <head>
@@ -80,161 +94,338 @@
   }
 
   header{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:28px clamp(20px, 6vw, 64px);
-    border-bottom:0.5px solid var(--line);
-    flex-wrap:wrap;
-    gap:14px;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px clamp(16px,5vw,56px);border-bottom:0.5px solid var(--line);
+    flex-wrap:wrap;gap:12px;position:relative;z-index:10;
+    background:rgba(7,8,8,0.92);backdrop-filter:blur(8px);
   }
-  .wordmark{
-    display:flex;
-    align-items:center;
-    gap:14px;
-    text-decoration:none;
-  }
-  .wordmark img{ height:34px; width:auto; }
-  .wordmark span{
-    font-family:'Rajdhani', sans-serif;
-    font-weight:700;
-    font-size:15px;
-    letter-spacing:0.18em;
-    color:var(--white);
-  }
-  .wordmark span .accent{ color:var(--cyan-bright); }
-
-  .site-nav{
-    display:flex;
-    align-items:center;
-    gap:28px;
-  }
-  .site-nav{
-    display:flex;
-    align-items:center;
-    gap:8px;
-  }
+  .wordmark{display:flex;align-items:center;gap:12px;text-decoration:none;}
+  .wordmark img{height:30px;width:auto;}
+  .wordmark span{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;letter-spacing:0.18em;color:var(--white);}
+  .wordmark span .accent{color:var(--cyan-bright);}
+  .site-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
   .nav-link{
-    font-family:'Inter', sans-serif;
-    font-size:13px;
-    font-weight:600;
-    letter-spacing:0.03em;
-    color:var(--steel);
-    text-decoration:none;
-    padding:8px 16px;
-    border-radius:999px;
-    border:0.5px solid var(--line);
-    background:rgba(255,255,255,0.03);
-    transition:color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.03em;
+    color:var(--steel);text-decoration:none;
+    padding:8px 16px;border-radius:999px;
+    border:0.5px solid var(--line);background:rgba(255,255,255,0.03);
+    transition:color 0.15s ease,border-color 0.15s ease,background 0.15s ease;
   }
-  .nav-link:hover{
-    color:var(--cyan-bright);
-    border-color:rgba(31,169,207,0.45);
-    background:rgba(31,169,207,0.07);
-  }
-  .nav-link.is-current,.nav-link.active{
-    color:var(--cyan-bright);
-    border-color:rgba(31,169,207,0.35);
-    background:rgba(31,169,207,0.06);
-  }
+  .nav-link:hover{color:var(--cyan-bright);border-color:rgba(31,169,207,0.45);background:rgba(31,169,207,0.07);}
+  .nav-link.is-current,.nav-link.active{color:var(--cyan-bright);border-color:rgba(31,169,207,0.35);background:rgba(31,169,207,0.06);}
 
-  .back-link{
-    font-family:'Inter', sans-serif;
-    font-size:13px;
-    font-weight:500;
-    color:var(--steel);
-    text-decoration:none;
-    display:flex;
-    align-items:center;
-    gap:6px;
-    transition:color 0.15s ease;
+  .all-news{
+    display:inline-flex;align-items:center;min-height:44px;margin-bottom:20px;
+    padding:0 16px;border-radius:999px;border:0.5px solid var(--line);background:rgba(255,255,255,0.03);
+    font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--steel);text-decoration:none;transition:color 0.15s ease,border-color 0.15s ease;
   }
-  .back-link:hover{ color:var(--cyan-bright); }
-  .back-link svg{ width:15px; height:15px; }
+  .all-news:hover{color:var(--cyan-bright);border-color:rgba(31,169,207,0.45);}
+
+  @font-face{
+    font-family:'PC Turbo';
+    src:url('/assets/fonts/PCTurbo-Regular.woff') format('woff');
+    font-weight:400;
+    font-style:normal;
+    font-display:swap;
+  }
 
   main{
     flex:1;
     width:100%;
-    max-width:760px;
+    max-width:1080px;
     margin:0 auto;
-    padding:60px clamp(20px, 6vw, 0px) 80px;
+    padding:48px clamp(20px, 5vw, 48px) 80px;
   }
 
-  /* ---------- list view ---------- */
-  .blog-hero{
-    margin-bottom:50px;
-  }
+  /* ---------- rack view ---------- */
+  .news-hero{ margin-bottom:28px; }
   .eyebrow{
     font-family:'Inter', sans-serif;
     font-size:12px;
     font-weight:600;
-    letter-spacing:0.2em;
+    letter-spacing:0.22em;
     text-transform:uppercase;
     color:var(--cyan);
-    margin-bottom:14px;
   }
-  .blog-hero h1{
-    font-family:'Rajdhani', sans-serif;
-    font-weight:700;
-    font-style:italic;
-    font-size:clamp(34px, 6vw, 48px);
-    text-transform:uppercase;
-    letter-spacing:0.01em;
-    line-height:1.05;
-    margin-bottom:14px;
+  .news-title{
+    font-family:'PC Turbo', 'Rajdhani', sans-serif;
+    font-weight:400;
+    font-size:clamp(52px, 9vw, 88px);
+    line-height:1;
+    margin:10px 0 12px;
   }
-  .blog-hero p{
+  .news-hero p{
     font-size:15.5px;
     color:var(--steel);
-    line-height:1.6;
+    line-height:1.55;
     max-width:520px;
   }
 
-  .post-list{
-    display:flex;
-    flex-direction:column;
-    gap:0;
-  }
-  .post-card{
-    display:block;
-    text-decoration:none;
-    padding:30px 0;
-    border-top:0.5px solid var(--line);
-    cursor:pointer;
-    transition:opacity 0.15s ease;
-  }
-  .post-card:first-child{ border-top:0.5px solid var(--line); }
-  .post-card:hover{ opacity:0.85; }
-
-  .post-date{
-    font-family:'Inter', sans-serif;
-    font-size:12.5px;
-    font-weight:500;
-    color:var(--steel-dim);
-    letter-spacing:0.04em;
-    margin-bottom:10px;
-  }
-  .post-card h2{
-    font-family:'Rajdhani', sans-serif;
-    font-weight:700;
-    font-style:italic;
-    font-size:clamp(22px, 4vw, 28px);
-    text-transform:uppercase;
-    line-height:1.15;
-    color:var(--white);
-    margin-bottom:10px;
-  }
-  .post-excerpt{
-    font-size:15px;
-    color:var(--steel);
-    line-height:1.6;
-    margin-bottom:16px;
-  }
-  .tag-row{
+  .filters{
     display:flex;
     gap:8px;
     flex-wrap:wrap;
+    margin-bottom:40px;
   }
+  .filter{
+    font-family:'Inter', sans-serif;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--steel);
+    background:transparent;
+    border:0.5px solid var(--line);
+    border-radius:999px;
+    padding:10px 16px;
+    min-height:40px;
+    cursor:pointer;
+  }
+  .filter:hover{ color:var(--cyan-bright); }
+  .filter.is-on{
+    color:var(--cyan-bright);
+    background:rgba(31,169,207,0.1);
+    border-color:rgba(31,169,207,0.45);
+  }
+
+  .section-label{
+    display:block;
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--steel);
+    margin-bottom:14px;
+  }
+
+  .featured{
+    display:grid;
+    grid-template-columns:minmax(0, 440px) minmax(0, 1fr);
+    gap:40px;
+    align-items:end;
+    margin-bottom:56px;
+  }
+  .featured-text{ padding-bottom:20px; }
+  .featured-text h2{
+    font-family:'Rajdhani', sans-serif;
+    font-weight:700;
+    font-style:italic;
+    text-transform:uppercase;
+    font-size:clamp(24px, 3.4vw, 34px);
+    line-height:1.08;
+    margin:8px 0 12px;
+  }
+  .featured-text h2 a{ text-decoration:none; }
+  .featured-text h2 a:hover{ color:var(--cyan-bright); }
+  .featured-text p{
+    font-size:15.5px;
+    line-height:1.6;
+    color:var(--steel);
+  }
+  .read-link{
+    display:inline-block;
+    margin-top:16px;
+    font-family:'Rajdhani', sans-serif;
+    font-weight:700;
+    font-size:16px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--cyan-bright);
+    text-decoration:none;
+  }
+  .read-link:hover{ color:#62d6f5; }
+
+  .meta{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--cyan);
+  }
+
+  .rack{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:32px 16px;
+  }
+  @media(min-width:720px){
+    .rack{ grid-template-columns:repeat(4, minmax(0, 1fr)); gap:40px 24px; }
+  }
+  .rack-item{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    text-decoration:none;
+  }
+  .rack-item .meta{ margin-top:6px; }
+  .rack-title{
+    font-family:'Rajdhani', sans-serif;
+    font-weight:700;
+    font-style:italic;
+    text-transform:uppercase;
+    font-size:17px;
+    line-height:1.2;
+    color:var(--white);
+  }
+  .rack-item:hover .rack-title{ color:var(--cyan-bright); }
+
+  /* ---------- covers (the Instagram cover, rebuilt in HTML) ---------- */
+  .cover{
+    position:relative;
+    display:block;
+    aspect-ratio:4 / 5;
+    container-type:inline-size;
+    overflow:hidden;
+    border-radius:6px;
+    background:#05080b;
+    box-shadow:0 18px 40px rgba(0,0,0,0.55), 0 0 0 1px rgba(31,169,207,0.18);
+    text-decoration:none;
+    color:#fff;
+  }
+  .cover-photo{
+    position:absolute;
+    left:0; top:0;
+    width:100%; height:55%;
+    object-fit:cover;
+    display:block;
+  }
+  .cover-fade{
+    position:absolute;
+    left:0; top:0;
+    width:100%; height:55%;
+    background:linear-gradient(180deg, rgba(5,8,11,0.55) 0%, rgba(5,8,11,0.05) 30%, rgba(5,8,11,0.15) 65%, #05080b 100%);
+  }
+  .cover--nophoto{
+    background:radial-gradient(ellipse at 50% 30%, #14232c 0%, #05080b 70%);
+  }
+  .cover-mast{
+    position:absolute;
+    right:4.5cqw; top:4cqw;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:1.2cqw;
+  }
+  .cover-news{
+    font-family:'PC Turbo', 'Rajdhani', sans-serif;
+    font-size:7cqw;
+    line-height:1;
+    text-shadow:0 2px 12px rgba(0,0,0,0.6);
+  }
+  .cover-line{
+    width:100%;
+    height:max(2px, 0.6cqw);
+    background:var(--cyan-bright);
+    box-shadow:0 0 10px rgba(61,201,240,0.6);
+  }
+  .cover-month{
+    font-size:2.2cqw;
+    font-weight:700;
+    letter-spacing:0.24em;
+  }
+  .cover-credit{
+    position:absolute;
+    left:4cqw; top:4.6cqw;
+    font-size:2.1cqw;
+    font-weight:600;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:#dbe5ea;
+    text-shadow:0 2px 8px rgba(0,0,0,0.8);
+    max-width:60%;
+  }
+  .cover-copy{
+    position:absolute;
+    left:0; right:0; top:52%;
+    overflow-wrap:normal;
+    padding:0 6cqw;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+  .cover--nophoto .cover-copy{ top:auto; bottom:12cqw; }
+  .cover-kicker{
+    font-size:calc(2.9cqw * var(--fit, 1));
+    font-weight:700;
+    letter-spacing:0.24em;
+    text-transform:uppercase;
+    color:var(--cyan-bright);
+  }
+  .cover-head{
+    margin-top:calc(3.4cqw * var(--fit, 1));
+    font-family:'PC Turbo', 'Rajdhani', sans-serif;
+    font-size:calc(7.6cqw * var(--fit, 1));
+    line-height:1.1;
+    text-transform:uppercase;
+  }
+  .cover-head .accent{ color:var(--cyan-bright); }
+  .cover-deck{
+    margin-top:calc(3.4cqw * var(--fit, 1));
+    font-size:calc(3.7cqw * var(--fit, 1));
+    line-height:1.4;
+    color:#c7d0d2;
+  }
+
+  /* small covers on the rack: full photo, headline bottom left */
+  .cover--small .cover-photo{ height:100%; }
+  .cover--small .cover-fade{
+    height:100%;
+    background:linear-gradient(180deg, rgba(5,8,11,0.5) 0%, rgba(5,8,11,0.1) 35%, rgba(5,8,11,0.55) 65%, rgba(5,8,11,0.95) 100%);
+  }
+  .cover--small .cover-mast{ right:6cqw; top:6cqw; }
+  .cover--small .cover-news{ font-size:14cqw; }
+  .cover--small .cover-month,
+  .cover--small .cover-credit,
+  .cover--small .cover-kicker,
+  .cover--small .cover-deck{ display:none; }
+  .cover--small .cover-copy{
+    top:auto; bottom:8cqw;
+    padding:0 7cqw;
+    align-items:flex-start;
+    text-align:left;
+  }
+  .cover--small .cover-head{ margin-top:0; font-size:calc(13.5cqw * var(--fit, 1)); line-height:1.05; }
+
+  .shelf{
+    height:6px;
+    margin:-2px -6px 0;
+    border-radius:3px;
+    background:#161b1c;
+    border-top:1px solid rgba(61,201,240,0.5);
+    box-shadow:0 6px 18px rgba(61,201,240,0.18);
+    position:relative;
+  }
+
+  .empty-state{
+    padding:40px 0;
+    color:var(--steel-dim);
+    font-size:14.5px;
+    text-align:center;
+    border-top:0.5px solid var(--line);
+  }
+
+  /* ---------- article view ---------- */
+  .post-view{ display:none; max-width:720px; margin:0 auto; }
+  .post-view.active{ display:block; }
+  .list-view.hidden{ display:none; }
+
+  .article-cover{
+    width:min(100%, 520px);
+    margin:0 auto 40px;
+  }
+  .post-view h1{
+    font-family:'Rajdhani', sans-serif;
+    font-weight:700;
+    font-style:italic;
+    font-size:clamp(30px, 6vw, 44px);
+    text-transform:uppercase;
+    line-height:1.05;
+    margin:10px 0 22px;
+  }
+  .post-view .tag-row{ margin-bottom:30px; }
+  .tag-row{ display:flex; gap:8px; flex-wrap:wrap; }
   .tag{
     font-family:'Inter', sans-serif;
     font-size:11px;
@@ -247,37 +438,6 @@
     border-radius:999px;
     padding:5px 12px;
   }
-
-  .empty-state{
-    padding:40px 0;
-    color:var(--steel-dim);
-    font-size:14.5px;
-    text-align:center;
-    border-top:0.5px solid var(--line);
-  }
-
-  /* ---------- single post view ---------- */
-  .post-view{ display:none; }
-  .post-view.active{ display:block; }
-  .list-view.hidden{ display:none; }
-
-  .post-view-date{
-    font-family:'Inter', sans-serif;
-    font-size:13px;
-    font-weight:500;
-    color:var(--steel-dim);
-    margin-bottom:16px;
-  }
-  .post-view h1{
-    font-family:'Rajdhani', sans-serif;
-    font-weight:700;
-    font-style:italic;
-    font-size:clamp(30px, 6vw, 44px);
-    text-transform:uppercase;
-    line-height:1.08;
-    margin-bottom:22px;
-  }
-  .post-view .tag-row{ margin-bottom:34px; }
   .post-body p{
     font-size:16.5px;
     line-height:1.75;
@@ -305,6 +465,20 @@
     margin-bottom:6px;
   }
   .post-body li::marker{ color:var(--cyan); }
+  .post-body figure{ margin:30px 0; }
+  .post-body figure img{
+    display:block;
+    max-width:100%;
+    height:auto;
+    margin:0 auto;
+    border-radius:6px;
+  }
+  .post-body figcaption{
+    margin-top:10px;
+    font-size:13px;
+    line-height:1.45;
+    color:var(--steel);
+  }
   .source-note{
     font-size:13px;
     color:var(--steel-dim);
@@ -312,6 +486,14 @@
     margin-top:36px;
     padding-top:24px;
     border-top:0.5px solid var(--line);
+  }
+  .more{ margin-top:48px; }
+  .more .rack{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+
+  @media(max-width:719px){
+    main{ padding-top:32px; }
+    .featured{ grid-template-columns:minmax(0, 1fr); gap:20px; }
+    .featured-text{ padding-bottom:0; }
   }
 
   footer{
@@ -347,36 +529,37 @@
         <img src="logo_transparent.png" alt="Performance Connect">
         <span>PERFORMANCE<span class="accent">CONNECT</span></span>
       </a>
-      <nav class="site-nav" id="site-nav">
+      <nav class="site-nav">
         <a href="/" class="nav-link">Home</a>
         <a href="/events" class="nav-link">Events</a>
         <a href="/marketplace" class="nav-link">Marketplace</a>
         <a href="/affiliates" class="nav-link">Affiliates</a>
         <a href="/news" class="nav-link is-current active" aria-current="page">News</a>
       </nav>
-      <a href="/" class="back-link" id="header-back-link" style="display:none;">
-Back to all posts
-      </a>
     </header>
 
     <main>
-      <!-- LIST VIEW -->
+      <!-- RACK VIEW -->
       <div class="list-view" id="list-view">
-        <div class="blog-hero">
-          <p class="eyebrow">The Feed</p>
-          <h1>News &amp; Stories</h1>
-          <p>Performance car news, OEM updates, and stories from the scene — curated for the build culture.</p>
+        <div class="news-hero">
+          <p class="eyebrow">Industry Automotive</p>
+          <h1 class="news-title">NEWS</h1>
+          <p>Reveals, recalls, auctions and builds worth knowing about, every week.</p>
         </div>
-        <div class="post-list" id="post-list"></div>
+        <div class="filters" id="filters" role="group" aria-label="Filter news"></div>
+        <div id="rack-wrap"></div>
       </div>
 
-      <!-- SINGLE POST VIEW -->
+      <!-- ARTICLE VIEW -->
       <article class="post-view" id="post-view">
-        <div class="post-view-date" id="pv-date"></div>
+        <a href="/news" class="all-news" id="all-news">All news</a>
+        <div class="article-cover" id="pv-cover"></div>
+        <div class="meta" id="pv-meta"></div>
         <h1 id="pv-title"></h1>
         <div class="tag-row" id="pv-tags"></div>
         <div class="post-body" id="pv-body"></div>
         <p class="source-note" id="pv-source"></p>
+        <section class="more" id="pv-more"></section>
       </article>
     </main>
 
@@ -388,44 +571,145 @@ Back to all posts
 <script>
   var listView = document.getElementById('list-view');
   var postView = document.getElementById('post-view');
-  var postListEl = document.getElementById('post-list');
-  var headerBackLink = document.getElementById('header-back-link');
-  var siteNav = document.getElementById('site-nav');
+  var rackWrap = document.getElementById('rack-wrap');
+  var filtersEl = document.getElementById('filters');
+  var allNewsLink = document.getElementById('all-news');
 
-  function formatDate(dateStr){
-    var d = new Date(dateStr + 'T00:00:00');
-    var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    return months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+  var CATEGORIES = ['JDM', 'Euro', 'USDM', 'Domestic'];
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var allPosts = [];
+  var currentFilter = 'All';
+
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
 
-  // Converts **bold** markdown-style syntax to <strong> tags, and
-  // escapes any raw HTML in the source text first so post content
-  // can't accidentally break the page layout.
+  function parseDate(dateStr){ return new Date(dateStr + 'T00:00:00'); }
+  function formatDate(dateStr){
+    var d = parseDate(dateStr);
+    return MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+  }
+  function shortDate(dateStr){
+    var d = parseDate(dateStr);
+    return MONTHS[d.getMonth()].slice(0,3) + ' ' + d.getDate();
+  }
+  function coverMonth(dateStr){
+    var d = parseDate(dateStr);
+    return MONTHS[d.getMonth()].slice(0,3).toUpperCase() + ' ' + d.getFullYear();
+  }
+
+  // A post's category: the "category" field, or the first tag that is one.
+  function categoryOf(post){
+    if(post.category) return post.category;
+    var tags = post.tags || [];
+    for(var i = 0; i < tags.length; i++){
+      if(CATEGORIES.indexOf(tags[i]) !== -1) return tags[i];
+    }
+    return '';
+  }
+
+  // Photos must be files on this site ("/assets/..."), so a typo or a bad
+  // entry in posts.json can't pull in another site or a "javascript:" link.
+  function safeSrc(src){
+    src = String(src || '');
+    return /^\/(?!\/)[A-Za-z0-9._\/-]+$/.test(src) ? src : '';
+  }
+  function safePos(pos){
+    pos = String(pos || '');
+    return /^[a-z0-9.% -]{1,40}$/i.test(pos) ? pos : 'center 50%';
+  }
+
+  // Escapes raw HTML, then turns **bold** into <strong>.
   function renderParagraph(text){
-    var div = document.createElement('div');
-    div.textContent = text;
-    var escaped = div.innerHTML;
-    return escaped.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    return esc(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   }
 
   function renderTags(tags){
-    return tags.map(function(t){ return '<span class="tag">' + t + '</span>'; }).join('');
+    return tags.map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join('');
   }
 
-  function showList(){
-    listView.classList.remove('hidden');
-    postView.classList.remove('active');
-    headerBackLink.style.display = 'none';
-    siteNav.style.display = 'flex';
-    window.scrollTo(0,0);
-    history.replaceState(null, '', window.location.pathname);
+  // The magazine cover. size is 'large' (cover of the week, article top)
+  // or 'small' (the rack). Posts without cover.image get a dark cover.
+  function coverHTML(post, size, asLink){
+    var c = post.cover || {};
+    var title = c.title || post.title;
+    var head = esc(title) + (c.accent ? ' <span class="accent">' + esc(c.accent) + '</span>' : '');
+    var img = safeSrc(c.image);
+    var cls = 'cover' + (size === 'small' ? ' cover--small' : '') + (img ? '' : ' cover--nophoto');
+    var inner =
+      (img ? '<img class="cover-photo" src="' + esc(img) + '" alt="' + esc(c.imageAlt || '') + '" loading="lazy" style="object-position:' + esc(safePos(c.imagePosition)) + '"><div class="cover-fade"></div>' : '') +
+      '<div class="cover-mast"><span class="cover-news">NEWS</span><span class="cover-line"></span><span class="cover-month">' + coverMonth(post.date) + '</span></div>' +
+      (img && c.credit ? '<span class="cover-credit">' + esc(c.credit) + '</span>' : '') +
+      '<div class="cover-copy">' +
+        (c.kicker ? '<span class="cover-kicker">' + esc(c.kicker) + '</span>' : '') +
+        '<span class="cover-head">' + head + '</span>' +
+        (c.deck ? '<span class="cover-deck">' + esc(c.deck) + '</span>' : '') +
+      '</div>';
+    if(asLink){
+      return '<a class="' + cls + '" href="#' + esc(post.id) + '" data-post="' + esc(post.id) + '" aria-label="Read: ' + esc(post.title) + '">' + inner + '</a>';
+    }
+    return '<div class="' + cls + '" role="img" aria-label="' + esc(post.title) + '">' + inner + '</div>';
   }
 
-  function showPost(post){
-    document.getElementById('pv-date').textContent = formatDate(post.date);
-    document.getElementById('pv-title').textContent = post.title;
-    document.getElementById('pv-tags').innerHTML = renderTags(post.tags || []);
-    document.getElementById('pv-body').innerHTML = post.body.map(function(p){
+  function metaLine(post){
+    var cat = categoryOf(post);
+    return (cat ? esc(cat) + ' · ' : '') + shortDate(post.date) + ', ' + parseDate(post.date).getFullYear();
+  }
+
+  function rackItemHTML(post){
+    return '<a class="rack-item" href="#' + esc(post.id) + '" data-post="' + esc(post.id) + '">' +
+        coverHTML(post, 'small', false) +
+        '<div class="shelf"></div>' +
+        '<span class="meta">' + metaLine(post) + '</span>' +
+        '<span class="rack-title">' + esc(post.title) + '</span>' +
+      '</a>';
+  }
+
+  function renderFilters(){
+    var present = CATEGORIES.filter(function(cat){
+      return allPosts.some(function(p){ return categoryOf(p) === cat; });
+    });
+    filtersEl.innerHTML = ['All'].concat(present).map(function(cat){
+      var on = cat === currentFilter;
+      return '<button type="button" class="filter' + (on ? ' is-on' : '') + '" data-filter="' + esc(cat) + '" aria-pressed="' + on + '">' + esc(cat) + '</button>';
+    }).join('');
+  }
+
+  function renderRack(){
+    var posts = allPosts.filter(function(p){
+      return currentFilter === 'All' || categoryOf(p) === currentFilter;
+    });
+    if(posts.length === 0){
+      rackWrap.innerHTML = '<div class="empty-state">No ' + esc(currentFilter) + ' stories yet. Check back soon.</div>';
+      return;
+    }
+    var top = posts[0];
+    var rest = posts.slice(1);
+    rackWrap.innerHTML =
+      '<span class="section-label">This week\'s cover</span>' +
+      '<div class="featured">' +
+        '<div>' + coverHTML(top, 'large', true) + '<div class="shelf"></div></div>' +
+        '<div class="featured-text">' +
+          '<span class="meta">' + metaLine(top) + '</span>' +
+          '<h2><a href="#' + esc(top.id) + '" data-post="' + esc(top.id) + '">' + esc(top.title) + '</a></h2>' +
+          '<p>' + esc(top.excerpt) + '</p>' +
+          '<a class="read-link" href="#' + esc(top.id) + '" data-post="' + esc(top.id) + '">Read the story</a>' +
+        '</div>' +
+      '</div>' +
+      (rest.length ? '<span class="section-label">Past stories</span><div class="rack">' + rest.map(rackItemHTML).join('') + '</div>' : '');
+    fitAll();
+  }
+
+  function renderBody(body){
+    return body.map(function(p){
+      // "![caption](/path/to/photo.webp)" -> photo with caption
+      var img = p.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+      if(img && safeSrc(img[2])){
+        return '<figure><img src="' + esc(safeSrc(img[2])) + '" alt="' + esc(img[1]) + '" loading="lazy">' +
+          (img[1] ? '<figcaption>' + esc(img[1]) + '</figcaption>' : '') + '</figure>';
+      }
       // "## Heading" -> subheading
       if(p.indexOf('## ') === 0){
         return '<h2>' + renderParagraph(p.slice(3)) + '</h2>';
@@ -439,58 +723,119 @@ Back to all posts
       }
       return '<p>' + renderParagraph(p) + '</p>';
     }).join('');
+  }
+
+  // Shrinks a cover's text until it fits inside the cover: no line wider
+  // than the cover, nothing past the bottom, nothing under NEWS.
+  function fitCovers(root){
+    var covers = (root || document).querySelectorAll('.cover');
+    Array.prototype.forEach.call(covers, function(cover){
+      var copy = cover.querySelector('.cover-copy');
+      var mast = cover.querySelector('.cover-mast');
+      if(!copy || !cover.offsetWidth) return;
+      var fit = 1;
+      cover.style.setProperty('--fit', fit);
+      function overflows(){
+        var c = cover.getBoundingClientRect();
+        var t = copy.getBoundingClientRect();
+        var m = mast.getBoundingClientRect();
+        var pad = c.width * 0.04;
+        var tooWide = copy.scrollWidth > copy.clientWidth + 1;
+        var tooLow = t.bottom > c.bottom - pad;
+        var underMast = t.top < m.bottom + pad && t.right > m.left && t.left < m.right;
+        return tooWide || tooLow || underMast;
+      }
+      while(fit > 0.5 && overflows()){
+        fit = Math.round((fit - 0.04) * 100) / 100;
+        cover.style.setProperty('--fit', fit);
+      }
+    });
+  }
+  function fitAll(){ fitCovers(document); }
+  window.addEventListener('resize', function(){
+    clearTimeout(fitAll.t); fitAll.t = setTimeout(fitAll, 120);
+  });
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(fitAll); }
+  document.addEventListener('load', function(e){
+    if(e.target && e.target.tagName === 'IMG') fitAll();
+  }, true);
+
+  function showList(){
+    listView.classList.remove('hidden');
+    postView.classList.remove('active');
+    window.scrollTo(0,0);
+    history.replaceState(null, '', window.location.pathname);
+    fitAll();
+  }
+
+  function showPost(post){
+    document.getElementById('pv-cover').innerHTML = coverHTML(post, 'large', false) + '<div class="shelf"></div>';
+    document.getElementById('pv-meta').innerHTML = (categoryOf(post) ? esc(categoryOf(post)) + ' · ' : '') + 'News · ' + formatDate(post.date);
+    document.getElementById('pv-title').textContent = post.title;
+    document.getElementById('pv-tags').innerHTML = renderTags(post.tags || []);
+    document.getElementById('pv-body').innerHTML = renderBody(post.body || []);
     document.getElementById('pv-source').textContent = post.sourceNote || '';
     document.getElementById('pv-source').style.display = post.sourceNote ? 'block' : 'none';
 
+    var more = allPosts.filter(function(p){ return p.id !== post.id; }).slice(0, 2);
+    document.getElementById('pv-more').innerHTML = more.length ?
+      '<span class="section-label">More stories</span><div class="rack">' + more.map(rackItemHTML).join('') + '</div>' : '';
+
     listView.classList.add('hidden');
     postView.classList.add('active');
-    headerBackLink.style.display = 'flex';
-    siteNav.style.display = 'none';
     window.scrollTo(0,0);
     history.replaceState(null, '', '#' + post.id);
+    fitAll();
   }
+
+  function findPost(id){
+    return allPosts.filter(function(p){ return p.id === id; })[0];
+  }
+
+  // One click handler for every cover, title and "read" link.
+  document.addEventListener('click', function(e){
+    var link = e.target.closest ? e.target.closest('[data-post]') : null;
+    if(link){
+      var post = findPost(link.getAttribute('data-post'));
+      if(post){ e.preventDefault(); showPost(post); }
+      return;
+    }
+    var btn = e.target.closest ? e.target.closest('[data-filter]') : null;
+    if(btn){
+      currentFilter = btn.getAttribute('data-filter');
+      renderFilters();
+      renderRack();
+    }
+  });
 
   fetch('posts.json')
     .then(function(res){ return res.json(); })
     .then(function(posts){
       // newest first
-      posts.sort(function(a,b){ return new Date(b.date) - new Date(a.date); });
+      posts.sort(function(a,b){ return parseDate(b.date) - parseDate(a.date); });
+      allPosts = posts;
 
       if(posts.length === 0){
-        postListEl.innerHTML = '<div class="empty-state">No posts yet — check back soon.</div>';
+        rackWrap.innerHTML = '<div class="empty-state">No posts yet. Check back soon.</div>';
         return;
       }
-
-      posts.forEach(function(post){
-        var card = document.createElement('a');
-        card.className = 'post-card';
-        card.href = '#' + post.id;
-        card.innerHTML =
-          '<div class="post-date">' + formatDate(post.date) + '</div>' +
-          '<h2>' + post.title + '</h2>' +
-          '<p class="post-excerpt">' + post.excerpt + '</p>' +
-          '<div class="tag-row">' + renderTags(post.tags || []) + '</div>';
-        card.addEventListener('click', function(e){
-          e.preventDefault();
-          showPost(post);
-        });
-        postListEl.appendChild(card);
-      });
+      renderFilters();
+      renderRack();
 
       // If the page was loaded with a #post-id already in the URL
       // (e.g. someone shared a direct link to a post), open it.
       var hash = window.location.hash.replace('#','');
       if(hash){
-        var match = posts.filter(function(p){ return p.id === hash; })[0];
+        var match = findPost(hash);
         if(match){ showPost(match); }
       }
     })
     .catch(function(err){
-      postListEl.innerHTML = '<div class="empty-state">Couldn\'t load posts right now. Try refreshing.</div>';
+      rackWrap.innerHTML = '<div class="empty-state">Couldn\'t load posts right now. Try refreshing.</div>';
       console.error('Failed to load posts.json', err);
     });
 
-  headerBackLink.addEventListener('click', function(e){
+  allNewsLink.addEventListener('click', function(e){
     e.preventDefault();
     showList();
   });

@@ -5,6 +5,16 @@
     "date": "2026-12-02",
     "excerpt": "Don Toliver is the first artist Porsche has let film inside its Stuttgart headquarters, and the Le Mans-winning 919 Hybrid stars on his new album. NITROUS drops December 4.",
     "tags": ["Porsche", "Euro", "Music"],
+    "category": "Euro",
+    "cover": {
+      "image": "/assets/news/nitrous-cover.webp",
+      "imageAlt": "Don Toliver sitting against the side of a white Porsche 919 Hybrid in a white studio",
+      "credit": "Photo: Don Toliver · NITROUS",
+      "kicker": "Don Toliver × Porsche · Out Dec 4",
+      "title": "NITROUS, built in",
+      "accent": "Stuttgart",
+      "deck": "Don Toliver is the first artist allowed to film inside Porsche's headquarters, and the 2015 Le Mans-winning 919 Hybrid is on his new album."
+    },
     "body": [
       "Don Toliver's car obsession didn't stop at **Octane**. His next album, **NITROUS**, comes out Friday, December 4, and this time he brought Porsche in on it.",
       "Toliver is the **first artist Porsche has ever let film inside its global headquarters** in Stuttgart, Germany. That footage became a short film, and the collab runs through the album artwork and merch too.",
@@ -12,9 +22,11 @@
       "The star of the rollout is the **No. 19 Porsche 919 Hybrid**, the car that won the **24 Hours of Le Mans outright in 2015**. It shows up on a set of alternate album covers and on the merch.",
       "The 919 was Porsche's top-class LMP1 prototype, pairing a small turbocharged petrol engine with a hybrid system. It's one of the most successful endurance race cars of the modern era, and seeing it on a rap album cover is not something we expected in 2026.",
       "One of the physical releases goes all in: the disc is printed as a **drilled brake rotor with a white Porsche caliper**, sliding out of a carbon-fibre sleeve.",
+      "![The NITROUS disc printed as a drilled brake rotor with a white Porsche caliper, in a carbon-fibre sleeve.](/assets/news/nitrous-disc.webp)",
       "## The Short Film",
       "The short film is called **NITROUS: Engineered on the Road**, and it was shot at Porsche HQ.",
       "- Premieres on YouTube Thursday, December 3, at 10 PM ET\n- The album drops a few hours later, Friday, December 4",
+      "![Don Toliver with a white Porsche 918 Spyder from his Octane era. Photo: Don Toliver](/assets/news/nitrous-918.webp)",
       "## Our Take",
       "Car brands team up with musicians all the time, but getting the cameras inside Porsche's headquarters and putting a Le Mans winner on the cover is a real flex. Toliver keeps pulling car culture into his music, and we're here for it.",
       "Which Porsche would you put on an album cover? **Tell us on our Instagram.**"
@@ -27,6 +39,7 @@
     "date": "2026-11-02",
     "excerpt": "A fan-made port of NFS Underground 2 now plays straight in Chrome, with no install, and you can roll through Bayview with other players online. Here's what it is and the catch.",
     "tags": ["Gaming", "Need for Speed", "Tuner Culture"],
+    "cover": {"title": "Underground 2", "accent": "is back"},
     "body": [
       "If you grew up on neon underglow, vinyl stacks and Snoop Dogg and The Doors' \"Riders on the Storm,\" this one's for you. **Need for Speed: Underground 2**, the 2004 game that taught half the scene what a body kit was, is playable again, right inside a web browser.",
       "No disc, no install, no hunting down a sketchy old download. You open a page, it loads, and you're back in Bayview.",
@@ -53,6 +66,8 @@
     "date": "2026-10-27",
     "excerpt": "The one-off NSX Roadster Concept from The Avengers is live on Cars & Bids with no reserve, and every dollar of the winning bid is going to charity. Bidding closes October 31.",
     "tags": ["Acura", "JDM", "Auction"],
+    "category": "JDM",
+    "cover": {"title": "Stark's NSX", "accent": "for sale"},
     "body": [
       "If you watched the end of **The Avengers** back in 2012, you remember the car. Tony Stark rolls up in a low, red-and-black Acura NSX Roadster that didn't exist anywhere else. Fourteen years later, that exact car is up for grabs.",
       "Acura's one-off **NSX Roadster Concept** is live right now on **Cars & Bids**, with **no reserve**, and the winning bid is going to charity.",
@@ -76,6 +91,8 @@
     "date": "2026-10-10",
     "excerpt": "Reports point to a new Porsche halo car, internally called the S1, with a flat-eight engine. And Porsche has already built and tested one.",
     "tags": ["Porsche", "Euro", "Rumor"],
+    "category": "Euro",
+    "cover": {"title": "The flat-eight", "accent": "returns?"},
     "body": [
       "Porsche may be preparing something very interesting for its next halo car.",
       "Recent reports suggest the company is considering a new flagship sports car, reportedly known internally as the **S1**, and one detail in particular has caught our attention: **a flat-eight engine.**",
@@ -113,6 +130,8 @@
     "date": "2026-06-21",
     "excerpt": "Honda just confirmed the 2026 Civic Type R keeps its spot in American showrooms. But Europe already said goodbye, and rumors are building about what comes next.",
     "tags": ["Honda", "JDM", "Civic Type R"],
+    "category": "JDM",
+    "cover": {"title": "Type R,", "accent": "last manual?"},
     "body": [
       "Honda just confirmed the 2026 Civic Type R will keep its spot in American showrooms — for now. But the news isn't all good, and it comes wrapped in a bigger story about where Honda's hot hatch is headed next.",
       "**The good news first.** While speculation swirled that the Type R could disappear from the US lineup, Honda quietly put that to rest by releasing 2026 pricing: $46,895 before destination, $48,090 with it. That's another price bump, but the car itself is unchanged — still the 315-horsepower, 2.0-liter turbo-four, still backed by a 6-speed manual, still front-wheel drive only. This is the same car that set the FWD record at the Nurburgring at 7:44.881, so \"unchanged\" here means \"still one of the best front-drive cars money can buy.\"",
