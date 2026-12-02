@@ -94,77 +94,33 @@
   }
 
   header{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:28px clamp(20px, 6vw, 64px);
-    border-bottom:0.5px solid var(--line);
-    flex-wrap:wrap;
-    gap:14px;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px clamp(16px,5vw,56px);border-bottom:0.5px solid var(--line);
+    flex-wrap:wrap;gap:12px;position:relative;z-index:10;
+    background:rgba(7,8,8,0.92);backdrop-filter:blur(8px);
   }
-  .wordmark{
-    display:flex;
-    align-items:center;
-    gap:14px;
-    text-decoration:none;
-  }
-  .wordmark img{ height:34px; width:auto; }
-  .wordmark span{
-    font-family:'Rajdhani', sans-serif;
-    font-weight:700;
-    font-size:15px;
-    letter-spacing:0.18em;
-    color:var(--white);
-  }
-  .wordmark span .accent{ color:var(--cyan-bright); }
-
-  .site-nav{
-    display:flex;
-    align-items:center;
-    gap:28px;
-  }
-  .site-nav{
-    display:flex;
-    align-items:center;
-    gap:8px;
-  }
+  .wordmark{display:flex;align-items:center;gap:12px;text-decoration:none;}
+  .wordmark img{height:30px;width:auto;}
+  .wordmark span{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;letter-spacing:0.18em;color:var(--white);}
+  .wordmark span .accent{color:var(--cyan-bright);}
+  .site-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
   .nav-link{
-    font-family:'Inter', sans-serif;
-    font-size:13px;
-    font-weight:600;
-    letter-spacing:0.03em;
-    color:var(--steel);
-    text-decoration:none;
-    padding:8px 16px;
-    border-radius:999px;
-    border:0.5px solid var(--line);
-    background:rgba(255,255,255,0.03);
-    transition:color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.03em;
+    color:var(--steel);text-decoration:none;
+    padding:8px 16px;border-radius:999px;
+    border:0.5px solid var(--line);background:rgba(255,255,255,0.03);
+    transition:color 0.15s ease,border-color 0.15s ease,background 0.15s ease;
   }
-  .nav-link:hover{
-    color:var(--cyan-bright);
-    border-color:rgba(31,169,207,0.45);
-    background:rgba(31,169,207,0.07);
-  }
-  .nav-link.is-current,.nav-link.active{
-    color:var(--cyan-bright);
-    border-color:rgba(31,169,207,0.35);
-    background:rgba(31,169,207,0.06);
-  }
+  .nav-link:hover{color:var(--cyan-bright);border-color:rgba(31,169,207,0.45);background:rgba(31,169,207,0.07);}
+  .nav-link.is-current,.nav-link.active{color:var(--cyan-bright);border-color:rgba(31,169,207,0.35);background:rgba(31,169,207,0.06);}
 
-  .back-link{
-    font-family:'Inter', sans-serif;
-    font-size:13px;
-    font-weight:500;
-    color:var(--steel);
-    text-decoration:none;
-    display:flex;
-    align-items:center;
-    gap:6px;
-    transition:color 0.15s ease;
+  .all-news{
+    display:inline-flex;align-items:center;min-height:44px;margin-bottom:20px;
+    padding:0 16px;border-radius:999px;border:0.5px solid var(--line);background:rgba(255,255,255,0.03);
+    font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--steel);text-decoration:none;transition:color 0.15s ease,border-color 0.15s ease;
   }
-  .back-link:hover{ color:var(--cyan-bright); }
-  .back-link svg{ width:15px; height:15px; }
+  .all-news:hover{color:var(--cyan-bright);border-color:rgba(31,169,207,0.45);}
 
   @font-face{
     font-family:'PC Turbo';
@@ -573,16 +529,13 @@
         <img src="logo_transparent.png" alt="Performance Connect">
         <span>PERFORMANCE<span class="accent">CONNECT</span></span>
       </a>
-      <nav class="site-nav" id="site-nav">
+      <nav class="site-nav">
         <a href="/" class="nav-link">Home</a>
         <a href="/events" class="nav-link">Events</a>
         <a href="/marketplace" class="nav-link">Marketplace</a>
         <a href="/affiliates" class="nav-link">Affiliates</a>
         <a href="/news" class="nav-link is-current active" aria-current="page">News</a>
       </nav>
-      <a href="/" class="back-link" id="header-back-link" style="display:none;">
-All news
-      </a>
     </header>
 
     <main>
@@ -599,6 +552,7 @@ All news
 
       <!-- ARTICLE VIEW -->
       <article class="post-view" id="post-view">
+        <a href="/news" class="all-news" id="all-news">All news</a>
         <div class="article-cover" id="pv-cover"></div>
         <div class="meta" id="pv-meta"></div>
         <h1 id="pv-title"></h1>
@@ -619,8 +573,7 @@ All news
   var postView = document.getElementById('post-view');
   var rackWrap = document.getElementById('rack-wrap');
   var filtersEl = document.getElementById('filters');
-  var headerBackLink = document.getElementById('header-back-link');
-  var siteNav = document.getElementById('site-nav');
+  var allNewsLink = document.getElementById('all-news');
 
   var CATEGORIES = ['JDM', 'Euro', 'USDM', 'Domestic'];
   var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -657,6 +610,17 @@ All news
     return '';
   }
 
+  // Photos must be files on this site ("/assets/..."), so a typo or a bad
+  // entry in posts.json can't pull in another site or a "javascript:" link.
+  function safeSrc(src){
+    src = String(src || '');
+    return /^\/(?!\/)[A-Za-z0-9._\/-]+$/.test(src) ? src : '';
+  }
+  function safePos(pos){
+    pos = String(pos || '');
+    return /^[a-z0-9.% -]{1,40}$/i.test(pos) ? pos : 'center 50%';
+  }
+
   // Escapes raw HTML, then turns **bold** into <strong>.
   function renderParagraph(text){
     return esc(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
@@ -672,11 +636,12 @@ All news
     var c = post.cover || {};
     var title = c.title || post.title;
     var head = esc(title) + (c.accent ? ' <span class="accent">' + esc(c.accent) + '</span>' : '');
-    var cls = 'cover' + (size === 'small' ? ' cover--small' : '') + (c.image ? '' : ' cover--nophoto');
+    var img = safeSrc(c.image);
+    var cls = 'cover' + (size === 'small' ? ' cover--small' : '') + (img ? '' : ' cover--nophoto');
     var inner =
-      (c.image ? '<img class="cover-photo" src="' + esc(c.image) + '" alt="' + esc(c.imageAlt || '') + '" loading="lazy" style="object-position:' + esc(c.imagePosition || 'center 50%') + '"><div class="cover-fade"></div>' : '') +
+      (img ? '<img class="cover-photo" src="' + esc(img) + '" alt="' + esc(c.imageAlt || '') + '" loading="lazy" style="object-position:' + esc(safePos(c.imagePosition)) + '"><div class="cover-fade"></div>' : '') +
       '<div class="cover-mast"><span class="cover-news">NEWS</span><span class="cover-line"></span><span class="cover-month">' + coverMonth(post.date) + '</span></div>' +
-      (c.image && c.credit ? '<span class="cover-credit">' + esc(c.credit) + '</span>' : '') +
+      (img && c.credit ? '<span class="cover-credit">' + esc(c.credit) + '</span>' : '') +
       '<div class="cover-copy">' +
         (c.kicker ? '<span class="cover-kicker">' + esc(c.kicker) + '</span>' : '') +
         '<span class="cover-head">' + head + '</span>' +
@@ -733,7 +698,7 @@ All news
           '<a class="read-link" href="#' + esc(top.id) + '" data-post="' + esc(top.id) + '">Read the story</a>' +
         '</div>' +
       '</div>' +
-      (rest.length ? '<span class="section-label">On the rack</span><div class="rack">' + rest.map(rackItemHTML).join('') + '</div>' : '');
+      (rest.length ? '<span class="section-label">Past stories</span><div class="rack">' + rest.map(rackItemHTML).join('') + '</div>' : '');
     fitAll();
   }
 
@@ -741,8 +706,8 @@ All news
     return body.map(function(p){
       // "![caption](/path/to/photo.webp)" -> photo with caption
       var img = p.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
-      if(img){
-        return '<figure><img src="' + esc(img[2]) + '" alt="' + esc(img[1]) + '" loading="lazy">' +
+      if(img && safeSrc(img[2])){
+        return '<figure><img src="' + esc(safeSrc(img[2])) + '" alt="' + esc(img[1]) + '" loading="lazy">' +
           (img[1] ? '<figcaption>' + esc(img[1]) + '</figcaption>' : '') + '</figure>';
       }
       // "## Heading" -> subheading
@@ -798,8 +763,6 @@ All news
   function showList(){
     listView.classList.remove('hidden');
     postView.classList.remove('active');
-    headerBackLink.style.display = 'none';
-    siteNav.style.display = 'flex';
     window.scrollTo(0,0);
     history.replaceState(null, '', window.location.pathname);
     fitAll();
@@ -816,12 +779,10 @@ All news
 
     var more = allPosts.filter(function(p){ return p.id !== post.id; }).slice(0, 2);
     document.getElementById('pv-more').innerHTML = more.length ?
-      '<span class="section-label">More from the rack</span><div class="rack">' + more.map(rackItemHTML).join('') + '</div>' : '';
+      '<span class="section-label">More stories</span><div class="rack">' + more.map(rackItemHTML).join('') + '</div>' : '';
 
     listView.classList.add('hidden');
     postView.classList.add('active');
-    headerBackLink.style.display = 'flex';
-    siteNav.style.display = 'none';
     window.scrollTo(0,0);
     history.replaceState(null, '', '#' + post.id);
     fitAll();
@@ -874,7 +835,7 @@ All news
       console.error('Failed to load posts.json', err);
     });
 
-  headerBackLink.addEventListener('click', function(e){
+  allNewsLink.addEventListener('click', function(e){
     e.preventDefault();
     showList();
   });
