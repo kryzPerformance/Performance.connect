@@ -171,13 +171,16 @@
     "name": "Any Auto",
     "type": "garage",
     "services": [
-      "mechanical"
+      "mechanical",
+      "diag",
+      "oil"
     ],
     "logo": "assets/affiliates/any-auto.webp",
     "address": "94 Kenhar Dr, North York, ON M9L 1N2",
     "phone": "(647) 852-4021",
+    "instagram": "@any.auto",
     "lat": 43.76119,
     "lng": -79.54832,
-    "notes": "Anything automotive"
+    "notes": "Maintenance, diagnostics and mechanical repair"
   }
 ]
