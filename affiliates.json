@@ -166,5 +166,18 @@
     "lat": 43.75,
     "lng": -79.4,
     "notes": "Pre-purchase inspections at the vehicle, with fault code scanning and a test drive. Packages from $199, with a $20 deposit to book. Travel fees may apply."
+  },
+  {
+    "name": "Any Auto",
+    "type": "garage",
+    "services": [
+      "mechanical"
+    ],
+    "logo": "assets/affiliates/any-auto.webp",
+    "address": "94 Kenhar Dr, North York, ON M9L 1N2",
+    "phone": "(647) 852-4021",
+    "lat": 43.76119,
+    "lng": -79.54832,
+    "notes": "Anything automotive"
   }
 ]
